@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namuna Lingua</title>
+<meta name="description" content="Til o‘quv markazi uchun namuna sayt. Qora fazoda aylanayotgan real 3D Yer shari: sahifa pastga surilganda kamera London, Berlin, Seul, Istanbul va Moskvaga uchadi. Ingliz tili daraja testi, guruhlar jadvali va bepul sinov darsiga yozilish bor. Language school website demo in Uzbek with a realistic scroll-driven 3D globe, level test and class timetable.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b0d12;--mut:#5b606c;--line:#d9dbe0;--hot:#e8402a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:500;line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}h1{font-size:clamp(40px,6.2vw,88px)}h2{font-size:clamp(32px,4.6vw,60px)}h3{font-weight:600;font-size:18px;margin:0}p{margin:0}
+.w{max-width:1320px;margin:auto;padding-inline:max(4vw,20px)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:0;border-radius:99px;font-weight:500;text-decoration:none;background:#fff;color:var(--ink);transition:background .25s,color .25s}.btn:hover{background:var(--hot);color:#fff}.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:var(--hot)}
+.sky{position:relative;background:#020308;color:#fff}
+#st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#st canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;background:linear-gradient(90deg,#020308cc 0,#02030866 34%,#02030800 58%)}
+.city{position:absolute;left:0;top:0;pointer-events:none;opacity:0;font-size:15px;font-weight:500;white-space:nowrap;padding-left:20px;text-shadow:0 1px 8px #000}.city::before{content:"";position:absolute;left:-6px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff33}
+.prog{position:absolute;right:max(4vw,20px);top:50%;transform:translateY(-50%);display:grid;gap:4px}.prog a{color:#fff;text-decoration:none;font-size:15px;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:36px;opacity:.85;text-shadow:0 0 10px #000,0 0 3px #000;transition:opacity .3s}.prog a::after{content:"";width:18px;height:2px;background:currentColor;transition:width .3s}.prog a.on{opacity:1}.prog a.on::after{width:44px}
+.over{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}.over a,.over button{pointer-events:auto}
+nav{display:flex;gap:6px 30px;align-items:center;height:76px}nav b{font-weight:600;font-size:20px;letter-spacing:-.02em;margin-right:auto}nav a:not(.btn){color:inherit;text-decoration:none;padding:12px 0}nav a:not(.btn):hover{opacity:.7}nav .btn{min-height:44px;padding:8px 20px}
+.note{font-size:14px;opacity:.75;padding-bottom:22px}
+.pn{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.pn.f{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);justify-content:flex-end}.pn.f h1{max-width:11ch}.pn p{max-width:40ch;font-size:19px}
+.hi{font-size:clamp(56px,10.5vw,156px);font-weight:500;letter-spacing:-.05em;line-height:.95}.pn small{font-size:17px;font-weight:500}
+.in>*{opacity:0;transform:translateY(34px);transition:opacity .8s,transform 1s cubic-bezier(.16,1,.3,1)}.in.v>*{opacity:1;transform:none}.in.v>:nth-child(2){transition-delay:.08s}.in.v>:nth-child(3){transition-delay:.16s}.in.v>:nth-child(4){transition-delay:.24s}
+section.s{padding-block:clamp(72px,10vw,150px)}.lead{color:var(--mut);margin-top:18px;max-width:48ch;font-size:19px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,8vw,130px)}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.bar i{height:3px;background:var(--line)}.bar i.y{background:var(--hot)}
+#card{min-height:440px;display:grid;align-content:start;gap:30px}.q{font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.opts button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:68px;border:0;border-top:1px solid var(--line);background:none;font-size:20px;text-align:left;padding:10px 0;transition:padding .35s cubic-bezier(.16,1,.3,1),color .2s}.opts button::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:6px}.opts button:last-child{border-bottom:1px solid var(--line)}.opts button:hover{padding-left:16px;color:var(--hot)}
+.lvl{font-size:clamp(120px,17vw,250px);font-weight:500;letter-spacing:-.07em;line-height:.8;margin-left:-.05em}.res{display:flex;flex-wrap:wrap;gap:12px}.btn.o{background:none;box-shadow:inset 0 0 0 1px var(--ink)}
+.lad{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--line);position:relative}.lad li{padding-top:14px;font-weight:500;color:var(--mut)}.lad li.y{color:var(--ink)}.lad::before{content:"";position:absolute;left:0;top:-2px;height:2px;background:var(--hot);width:calc(var(--p,0)*1%);transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.gs{background:#f3f4f6}.fl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;align-items:end;justify-content:space-between}.tabs{display:flex;flex-wrap:wrap;gap:4px 26px}.tabs button{border:0;background:none;min-height:48px;padding:0;font-size:20px;color:var(--mut);border-bottom:2px solid transparent}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
+.sel{display:flex;gap:12px}select,input{min-height:52px;border:1px solid #b9bcc4;border-radius:10px;background:#fff;padding:8px 14px;font-size:17px;width:100%}.sel label{width:200px;flex:0 1 200px;font-size:15px;display:grid;gap:6px}
+.gr{list-style:none;margin:28px 0 0;padding:0}.gr li{display:grid;grid-template-columns:120px minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.1fr) auto;gap:6px 28px;align-items:center;padding:24px 0;border-top:1px solid #cfd2d8}.gr strong{font-size:48px;font-weight:500;letter-spacing:-.04em;line-height:1}.gr b{font-weight:600;display:block}.gr span span{color:var(--mut)}
+.seat{display:block;height:3px;background:#cfd2d8;margin-top:10px;max-width:190px}.seat i{display:block;height:3px;background:var(--ink)}
+.free{background:#020308;color:#fff}.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(40px,8vw,130px);margin-top:48px;align-items:start}
+form{display:grid;gap:26px}form label{display:grid;gap:4px;font-size:15px}form input,form select{background:none;border:0;border-bottom:1px solid #6b7080;border-radius:0;padding:8px 0;font-size:21px;color:#fff}form option{color:#000}form input:focus,form select:focus{border-color:#fff;outline:0;box-shadow:0 1px 0 #fff}form ::placeholder{color:#9298a6}
+.ph{background:#0e1621;border-radius:22px;padding:18px;box-shadow:0 0 0 1px #ffffff1f}.ph>b{display:block;font-weight:600;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #ffffff1f}.msg{background:#182533;border-radius:14px 14px 14px 4px;padding:12px 16px;white-space:pre-line;overflow-wrap:anywhere;font-size:16px;width:fit-content;max-width:92%}.msg.r{background:#2b5278;border-radius:14px 14px 4px 14px;margin:10px 0 0 auto}.cap{font-size:15px;opacity:.75;margin-top:16px}
+footer{background:#020308;color:#fff;padding:32px 0;border-top:1px solid #ffffff26;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+@media(max-width:820px){.sel{width:100%}.sel label{flex:1 1 0}nav a:not(.btn),.prog{display:none}.vig{background:linear-gradient(180deg,#02030800 38%,#020308d9 66%,#020308)}.pn{justify-content:flex-end;padding-bottom:9vh;gap:16px}.pn.f{padding-bottom:0}.pn p{font-size:17px}.tb,.bk{grid-template-columns:minmax(0,1fr)}#card{min-height:0}
+.gr li{grid-template-columns:76px minmax(0,1fr) auto}.gr strong{font-size:38px}.gr li>:nth-child(3){grid-column:2/4;grid-row:2}.gr li>:nth-child(4){grid-column:2/4;grid-row:3}.gr li>.btn{grid-column:3;grid-row:1}.gr .btn{padding:8px 18px;min-height:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.in>*{opacity:1;transform:none}}
+</style></head><body>
+<div class="sky" id="sky"><div id="st"><div class="vig"></div><div class="city" id="cy"></div><div class="prog" id="pr"></div></div>
+<div class="over"><div class="w"><nav><b>Namuna Lingua</b><a href="#test">Daraja testi</a><a href="#guruh">Guruhlar</a><a class="btn" href="#sinov">Bepul dars</a></nav>
+<div class="pn f"><h1>Dunyo bilan uning tilida gaplashing</h1><p>Beshta til, kichik guruhlar va bepul birinchi dars. Pastga suring, sizni o‘sha davlatlarga olib boramiz.</p><div class="note">Bu namuna sayt. Markaz, guruhlar va narxlar o‘ylab topilgan.</div></div><div id="pn"></div></div></div></div>
+<main>
+<section class="s" id="test"><div class="w tb"><div><h2>Ingliz tilingiz qaysi darajada?</h2><p class="lead">Olti savolga javob bering. Natija taxminiy, aniq darajani ustoz sinov darsida belgilaydi.</p><ol class="lad" id="lad"></ol></div><div id="card" aria-live="polite"></div></div></section>
+<section class="s gs" id="guruh"><div class="w"><h2>Yangi guruhlar</h2><div class="fl"><div class="tabs" id="langs" role="group" aria-label="Tilni tanlang"></div><div class="sel"><label for="fb">Filial<select id="fb"></select></label><label for="ft">Vaqt<select id="ft"></select></label></div></div><ul class="gr" id="gr"></ul></div></section>
+<section class="s free" id="sinov"><div class="w"><h2>Birinchi dars bepul</h2><div class="bk"><form id="f"><label for="g">Guruh<select id="g"></select></label><label for="n">Ismingiz<input id="n" required autocomplete="name"></label><label for="p">Telefon<input id="p" type="tel" required autocomplete="tel" placeholder="+998"></label><button class="btn">Sinov darsiga yozilish</button><p id="r" role="status"></p></form>
+<div><div class="ph"><b>Administrator Telegrami</b><div class="msg" id="m"></div><div class="msg r" id="ok" hidden>Joy band qilindi, qo‘ng‘iroq qilaman</div></div><p class="cap">So‘rov administratorga shu ko‘rinishda keladi, test natijasi bilan birga.</p></div></div></div></section>
+</main><footer><div class="w"><b>Namuna Lingua</b><span>Dushanba–shanba, 08:00–20:00</span><span>+998 00 000 00 00</span><span>Yer suratlari: NASA</span></div></footer>
+<script>
+const LN=[{n:'Ingliz',c:'London',g:'Hello',t:'IELTS, ish va sayohat uchun. A1 dan C1 gacha guruhlar.',lat:51.5,lon:-.1},{n:'Nemis',c:'Berlin',g:'Hallo',t:'Germaniyada o‘qish yoki ishlashga tayyorlanayotganlar uchun.',lat:52.5,lon:13.4},{n:'Koreys',c:'Seul',g:'안녕하세요',t:'Harflardan boshlaymiz va TOPIK imtihonigacha boramiz.',lat:37.55,lon:127},{n:'Turk',c:'Istanbul',g:'Merhaba',t:'O‘zbek tiliga yaqin, shuning uchun gapirishni erta boshlaysiz.',lat:41,lon:29},{n:'Rus',c:'Moskva',g:'Привет',t:'Ish va kundalik muloqot uchun jonli nutq.',lat:55.75,lon:37.6}];
+{
+const $=i=>document.getElementById(i),esc=s=>s;
+$('pn').innerHTML=LN.map((l,i)=>`<div class="pn in" id="til-${i+1}"><small>${l.n} tili, ${l.c}</small><div class="hi">${l.g}</div><p>${l.t}</p><button type="button" class="btn" data-go="${i}">${l.n} tili guruhlari</button></div>`).join('');
+$('pr').innerHTML=LN.map((l,i)=>`<a href="#til-${i+1}">${l.n}</a>`).join('');
+const Q=[['She ___ a student.',['is','are','am'],0],['We ___ to the cinema yesterday.',['go','went','gone'],1],['I have lived here ___ 2020.',['for','from','since'],2],['If it rains, we ___ at home.',['will stay','stayed','would stay'],0],['The report ___ by Friday, so don’t worry.',['will finish','will have been finished','has finishing'],1],['Hardly ___ the door when the phone rang.',['I had opened','did I opened','had I opened'],2]];
+const LV=['A1','A2','B1','B2','C1'],B=['Chilonzor','Yunusobod','Sergeli'],TM=['Ertalab','Kunduzi','Kechqurun'],G=[];
+LN.forEach((l,i)=>(i?['A1','A2','B1']:LV).forEach((v,j)=>{const k=i*7+j*5,t=(i*2+j+2+(j>2))%3;G.push({i,v,b:(i+j)%3,t,h:['09:00','14:30','18:30'][t],d:j%2?'Se, Pay, Sha':'Du, Chor, Ju',s:4+k%7,p:[450,500,550,450,400][i]+(j>2?100:0)})}));
+const gn=g=>`${LN[g.i].n} ${g.v}, ${B[g.b]}, ${g.d} ${g.h}`;let S={l:0,ans:[],fb:'',ft:'',g:0,n:'',p:''};
+const done=()=>S.ans.length===Q.length,right=()=>S.ans.filter((a,i)=>a===Q[i][2]).length,level=()=>LV[[0,0,1,2,2,3,4][right()]];
+const test=()=>{const f=done(),v=f?LV.indexOf(level()):-1;$('lad').style.setProperty('--p',f?(v+1)*20:0);$('lad').innerHTML=LV.map((x,i)=>`<li class="${i<=v?'y':''}">${x}</li>`).join('');const bar=`<div class="bar">${Q.map((_,i)=>`<i class="${i<S.ans.length?'y':''}"></i>`).join('')}</div>`;
+ if(!f){const q=Q[S.ans.length];$('card').innerHTML=bar+`<p class="q">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button type="button" data-a="${i}">${o}</button>`).join('')}</div>`}else $('card').innerHTML=bar+`<div class="lvl">${LV[v]}</div><p class="q">6 savoldan ${right()} tasi to‘g‘ri</p><div class="res"><a class="btn k" href="#sinov">${LV[v]} guruhiga yozilish</a><button type="button" class="btn o" data-a="x">Qayta topshirish</button></div>`};
+const sel=()=>{$('g').innerHTML=G.map((g,i)=>g.i===S.l?`<option value="${i}">${gn(g)}</option>`:'').join('');$('g').value=S.g};
+const msg=()=>{$('m').textContent=`Yangi sinov darsi\n\nIsm: ${S.n||'…'}\nTelefon: ${S.p||'…'}\nGuruh: ${gn(G[S.g])}${done()?`\nTest natijasi: ${level()}`:''}`;$('ok').hidden=true};
+const groups=()=>{[...$('langs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.l));const r=G.filter(g=>g.i===S.l&&(S.fb===''||g.b==S.fb)&&(S.ft===''||g.t==S.ft));$('gr').innerHTML=r.map(g=>`<li><strong>${g.v}</strong><span><b>${B[g.b]}</b><span>${LN[g.i].n} tili</span></span><span><b>${g.h}</b><span>${g.d}</span></span><span><b>${g.p} 000 so‘m</b><span>12 joydan ${g.s} tasi bo‘sh</span><i class="seat"><i style="width:${(12-g.s)/.12}%"></i></i></span><button type="button" class="btn k" data-g="${G.indexOf(g)}">Tanlash</button></li>`).join('')||'<li style="display:block">Bu filtrda guruh yo‘q. Boshqa filial yoki vaqtni tanlang.</li>';sel()};
+const lang=i=>{S.l=i;S.g=G.findIndex(g=>g.i===i);groups();msg()};
+$('langs').innerHTML=LN.map((l,i)=>`<button type="button" data-i="${i}">${l.n}</button>`).join('');
+$('langs').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null)lang(+i)});
+$('pn').addEventListener('click',e=>{const i=e.target.dataset?.go;if(i!=null){lang(+i);$('guruh').scrollIntoView()}});
+$('card').addEventListener('click',e=>{const a=e.target.dataset?.a;if(a==null)return;if(a==='x')S.ans=[];else{S.ans.push(+a);if(done()){S.l=0;S.g=G.findIndex(g=>g.i===0&&g.v===level());groups()}}test();msg()});
+const opt=(id,all,a,v)=>{$(id).innerHTML=`<option value="">${all}</option>`+a.map((b,i)=>`<option value="${i}">${b}</option>`).join('');$(id).value=v};
+$('gr').addEventListener('click',e=>{const g=e.target.dataset?.g;if(g==null)return;S.g=+g;sel();msg();$('sinov').scrollIntoView()});
+for(const k of ['fb','ft'])$(k).addEventListener('change',e=>{S[k]=e.target.value;groups()});$('g').addEventListener('change',e=>{S.g=+e.target.value;msg()});
+for(const k of ['n','p'])$(k).addEventListener('input',e=>{S[k]=e.target.value;msg()});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').hidden=false;$('r').textContent='Rahmat! Bu namuna, shuning uchun so‘rov yuborilmadi.'});
+const all=()=>{test();opt('fb','Barcha filiallar',B,S.fb);opt('ft','Istalgan vaqt',TM,S.ft);groups();msg();$('n').value=S.n;$('p').value=S.p};
+all();
+const vis=new IntersectionObserver(a=>a.forEach(x=>x.target.classList.toggle('v',x.isIntersecting)),{threshold:.35});document.querySelectorAll('.in').forEach(x=>vis.observe(x));
+}</script>
+<script src="three.min.js"></script>
+<script>if(window.THREE)try{(()=>{
+const st=document.getElementById('st'),sky=document.getElementById('sky'),cy=document.getElementById('cy'),pr=[...document.getElementById('pr').children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.LinearSRGBColorSpace;st.prepend(R.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,200),V=THREE.Vector3;
+const ll=(a,o,r=1)=>{a*=Math.PI/180;o*=Math.PI/180;return new V(Math.cos(a)*Math.cos(o),Math.sin(a),-Math.cos(a)*Math.sin(o)).multiplyScalar(r)};
+const sun=new V(1,.2,.4),blank=new THREE.DataTexture(new Uint8Array([4,8,16,255]),1,1);blank.needsUpdate=true;
+const U={day:{value:blank},night:{value:blank},mask:{value:blank},nrm:{value:blank},sun:{value:sun},t:{value:0},on:{value:0}};
+// rasm o‘z faylidan fetch orqali olinadi: WebGL uchun shunisi ishonchli
+const load=(k,f)=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b,{imageOrientation:'flipY'})).then(i=>{const t=new THREE.Texture(i);t.flipY=false;t.wrapS=THREE.RepeatWrapping;t.anisotropy=R.capabilities.getMaxAnisotropy();t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;U[k].value=t});
+const vs='varying vec2 u;varying vec3 n,p;void main(){u=uv;n=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+const earth=new THREE.Mesh(new THREE.SphereGeometry(1,160,110),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:`
+uniform sampler2D day,night,mask,nrm;uniform vec3 sun;uniform float t,on;varying vec2 u;varying vec3 n,p;
+void main(){vec3 N=normalize(n),E=normalize(cameraPosition-p),T=normalize(cross(vec3(0.,1.,0.),N)),Bt=cross(N,T);vec3 m=texture2D(nrm,u).xyz*2.-1.;vec3 M=normalize(N+(T*m.x+Bt*m.y)*.85);
+float d0=dot(N,sun),d=max(dot(M,sun),0.);vec4 k=texture2D(mask,u);float cl=smoothstep(.22,1.05,texture2D(mask,u+vec2(t,0.)).r),sh=smoothstep(.22,1.05,texture2D(mask,u+vec2(t,0.)+vec2(-.0035,.002)).r);
+vec3 a=pow(texture2D(day,u).rgb,vec3(1.75))*vec3(1.05,1.,1.02);float w=smoothstep(.35,.8,k.g);
+vec3 c=a*d*1.9*(1.-sh*.55);vec3 H=normalize(sun+E);c+=w*vec3(1.,.86,.68)*(pow(max(dot(N,H),0.),140.)*1.1+pow(max(dot(N,H),0.),18.)*.12)*step(0.,d0)*(1.-cl);
+c=mix(c,vec3(1.)*(max(d0,0.)*1.25+.004),cl*.86);
+vec3 l=texture2D(night,u).rgb;float g=max(l.r-.06,0.);float nt=smoothstep(.10,-.12,d0);c+=nt*(pow(g,1.35)*vec3(1.75,1.12,.55)*2.3*(1.-cl*.55)+a*vec3(.018,.028,.055));
+float f=pow(1.-max(dot(N,E),0.),3.2);float li=smoothstep(-.28,.55,d0);c+=mix(vec3(.9,.36,.14),vec3(.22,.5,1.),smoothstep(-.06,.32,d0))*f*li*1.05;
+c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2))*on,1.);}`}));
+const air=new THREE.Mesh(new THREE.SphereGeometry(1.16,96,64),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fragmentShader:`uniform vec3 sun;uniform float on;varying vec3 n,p;
+void main(){vec3 D=normalize(p-cameraPosition);float b=length(cross(cameraPosition,D));vec3 q=normalize(cameraPosition+D*dot(-cameraPosition,D));float h=max(b-1.,0.),d=dot(q,sun);float a=exp(-h*34.)*.95+exp(-h*11.)*.16;a*=smoothstep(.16,.10,h);vec3 c=mix(vec3(1.,.42,.16),vec3(.25,.55,1.),smoothstep(-.05,.35,d));gl_FragColor=vec4(c*a*smoothstep(-.32,.5,d)*on,1.);}`}));
+const gl=new THREE.Group();gl.add(earth);sc.add(gl,air);
+{const N=2600,a=new Float32Array(N*3),c=new Float32Array(N*3);for(let i=0;i<N;i++){const v=new V().randomDirection().multiplyScalar(80);a.set([v.x,v.y,v.z],i*3);const b=.15+Math.pow(Math.random(),7)*.85;c.set([b,b*(.92+Math.random()*.08),b],i*3)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.7,sizeAttenuation:false,vertexColors:true})))}
+// Toshkentdan har bir shaharga yo‘l
+const home=ll(41.3,69.25),C=LN.map(l=>ll(l.lat,l.lon));
+const arcs=C.map(c=>{const an=home.angleTo(c),P=[];for(let i=0;i<=60;i++){const t=i/60,s=Math.sin(an);P.push(home.clone().multiplyScalar(Math.sin((1-t)*an)/s).add(c.clone().multiplyScalar(Math.sin(t*an)/s)).multiplyScalar(1.002+Math.sin(t*Math.PI)*an*.13))}
+ const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),120,.0022,8),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true}));gl.add(m);m.n=m.geometry.index.count;return m});
+const start=ll(30,52),D=[start,...C.map((c,i)=>c.clone().lerp(home,i===2?.2:.16).add(new V(0,-.22,0)).normalize())];
+let W=0,H=0,p=0,z=0,on=true,intro=calm?1:0,last=0;const v=new V(),q=new THREE.Quaternion(),q2=new THREE.Quaternion();
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(x*6-15)+10)};
+const size=()=>{W=st.clientWidth;H=st.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};
+const want=()=>Math.max(0,Math.min(LN.length,-sky.getBoundingClientRect().top/H));
+const frame=t=>{requestAnimationFrame(frame);if(!on)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;z=want();p+=(z-p)*(calm?1:1-Math.exp(-dt*5));intro+=(1-intro)*(1-Math.exp(-dt*1.3));U.on.value=calm?1:intro;U.t.value=calm?0:t*2.2e-6;
+ const i=Math.min(LN.length-1,Math.floor(p)),f=sm((p-i-.12)/.74),a=D[i],b=D[i+1]||a,m=W<821;const dir=a.clone().lerp(b,f).normalize();
+ if(p<1&&!calm){dir.applyAxisAngle(new V(0,1,0),(1-sm(p))*(Math.sin(t*6e-5)*.25-(1-intro)*.9))}
+ const pull=Math.sin(f*Math.PI)*(a.angleTo(b))*.9,near=m?3.9:3.05,far=m?5.3:3.7;const dist=(p<1?far+(near-far)*f:near)+(p<1?0:pull)+(1-intro)*1.6;cam.position.copy(dir).multiplyScalar(dist);cam.up.set(0,1,0);cam.lookAt(0,0,0);
+ const first=p<1?1-f:0;cam.setViewOffset(W,H,m?0:-W*(.21-.02*first),m?H*(.17-.03*first):-H*(.05+.10*first),W,H);
+ const rt=new V().crossVectors(new V(0,1,0),dir).normalize();const an=1.28+first*.05+.10*Math.sin(p*2);sun.copy(dir).multiplyScalar(Math.cos(an)).addScaledVector(rt,Math.sin(an)).addScaledVector(new V(0,1,0),.32).normalize();
+ arcs.forEach((o,k)=>{const x=sm((p-k-.55)/.42),y=1-sm((p-k-1.25)/.4);o.visible=x>0&&y>0;o.geometry.setDrawRange(0,Math.floor(o.n*x/48)*48);o.material.opacity=y*.95});
+ const k=Math.round(p)-1,near2=Math.abs(p-k-1);if(k>=0&&near2<.35){v.copy(C[k]).multiplyScalar(1.004).project(cam);cy.textContent=LN[k].c;cy.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*H-12}px)`;cy.style.opacity=1-near2/.35}else cy.style.opacity=0;
+ pr.forEach((e,j)=>e.classList.toggle('on',j===k));R.render(sc,cam)};
+const ro=new ResizeObserver(size);ro.observe(st);const io=new IntersectionObserver(x=>{on=x[0].isIntersecting});io.observe(sky);size();p=want();
+Promise.all([load('day','day.webp'),load('night','night.webp'),load('mask','mask.webp'),load('nrm','normal.webp')]).then(()=>requestAnimationFrame(frame)).catch(e=>console.error('tekstura',e));
+})()}catch(e){console.warn('3D ishlamadi',e)}</script></body></html>
